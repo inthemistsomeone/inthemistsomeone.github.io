@@ -325,17 +325,17 @@ if (S.snd.amb) { pre(sndUrl(HOME_SND)); SND.warm(); }
 const WM = { title: '霧眠', opens: '2027 年 2 月 16 日', tag: ['二月十六日', '開門'] };
 const VIEW = {
   out: {
-    land: { src: 'tex/out4-l.webp', ar: 1.5, flame: [61.5, 60.2], sign: [38.5, 44.6, 24.6, 5.4], door: [42.4, 55.6, 15.9, 20.4], roof: [6, 2, 88, 32] },
+    land: { src: 'tex/out4-l.webp', ar: 1.5, keep: [43, 77], flame: [61.5, 60.2], sign: [38.5, 44.6, 24.6, 5.4], door: [42.4, 55.6, 15.9, 20.4], roof: [6, 2, 88, 32] },
     port: { src: 'tex/out4-p.webp', ar: 2 / 3, flame: [68.4, 54.6], sign: [29, 42.6, 42.6, 4.6], door: [37.5, 52.3, 25, 18.4], roof: [0, 9, 100, 30] }
   },
   hall: {
     land: { walls: [
-      { src: 'tex/hall-l.webp', ar: 1.5, flame: [50.2, 66.6], fz: 0.6, doors: [
+      { src: 'tex/hall-l.webp', ar: 1.5, keep: [13, 75], flame: [50.2, 66.6], fz: 0.6, doors: [
         { id: 'wumian', box: [6.8, 19.8, 17.4, 55.1], glass: [8.5, 23.2, 13.6, 25], plate: [11.7, 14.7, 6.8, 3.1], glow: '#9fc3d6', win: 'storm', knob: [22.9, 50.4] },
         { box: [29.7, 19.5, 18.2, 55.3], plate: [35.4, 14.7, 6.8, 3.1] },
         { box: [54, 19.5, 17, 55.3], plate: [58.9, 14.7, 6.9, 3.1] },
         { box: [76.8, 19.5, 18, 55.3], plate: [82.3, 14.7, 6.9, 3.1] }] },
-      { src: 'tex/hall2-l.webp', ar: 1.5, flame: [27.4, 29.6], fz: 0.55, stairs: [32, 12, 68, 66], doors: [] }] },
+      { src: 'tex/hall2-l.webp', ar: 1.5, keep: [12, 77], flame: [27.4, 29.6], fz: 0.55, stairs: [32, 12, 68, 66], doors: [] }] },
     port: { walls: [
       { src: 'tex/hall-p.webp', ar: 2 / 3, flame: [50, 60.4], fz: 0.6, doors: [
         { id: 'wumian', box: [9.8, 20.5, 33.6, 50.5], glass: [13.7, 23.3, 27.3, 22.3], plate: [20.5, 15.4, 14.3, 2.6], glow: '#9fc3d6', win: 'storm', knob: [42.3, 47.6] },
@@ -369,12 +369,25 @@ function winPause() { Object.values(WIN_EL).forEach(v => { try { v.pause(); } ca
 document.addEventListener('visibilitychange', () => { if (document.hidden) winPause(); else Object.values(WIN_EL).forEach(winPlay); });
 const orient = () => innerWidth >= innerHeight ? 'land' : 'port';
 const boxTo = (el, b) => { el.style.left = b[0] + '%'; el.style.top = b[1] + '%'; el.style.width = b[2] + '%'; el.style.height = b[3] + '%'; };
-function fitPic(sec, pic, ar) {
+// the picture covers the screen; on a wide, short screen it slides (and if it must, shrinks a little) so the band that
+// matters (keep: top and bottom in % of the picture) stays clear of the title bar above and the button below
+function fitPic(sec, pic, ar, keep, padT, padB) {
   const W = sec.clientWidth, H = sec.clientHeight;
   let w = W, h = W / ar;
   if (h < H) { h = H; w = H * ar; }
+  let top = (H - h) / 2;
+  if (keep) {
+    const k0 = keep[0] / 100, k1 = keep[1] / 100, room = H - padT - padB;
+    if ((k1 - k0) * h > room) { h = room / (k1 - k0); w = h * ar; }
+    const hi = padT - k0 * h, lo = H - padB - k1 * h;
+    top = Math.min(Math.max((H - h) / 2, hi), lo);
+  }
+  const left = (W - w) / 2;
   pic.style.width = w + 'px'; pic.style.height = h + 'px';
-  pic.style.left = (W - w) / 2 + 'px'; pic.style.top = (H - h) / 2 + 'px';
+  pic.style.left = left + 'px'; pic.style.top = top + 'px';
+  // where the picture no longer reaches an edge, the same painting, blurred and dark, fills behind it
+  const gap = left > 0.5 || top > 0.5 || top + h < H - 0.5;
+  sec.style.setProperty('--fill', gap ? 'url("' + pic.querySelector('.sc-img').getAttribute('src') + '")' : 'none');
   return h;
 }
 let wall = 0;
@@ -384,7 +397,13 @@ function layoutView() {
   const g = view === 'hall' ? wallsOf()[Math.min(wall, wallsOf().length - 1)] : VIEW[view][orient()], sec = $('#' + view), pic = $('#' + view + '-pic');
   const img = pic.querySelector('.sc-img');
   if (!img.src.endsWith(g.src)) img.src = g.src;
-  const h = fitPic(sec, pic, g.ar);
+  let padT = 0, padB = 0;
+  if (g.keep) {
+    const bar = sec.querySelector('.sc-bar .sc-back'), go = sec.querySelector('.sc-go');
+    if (bar) padT = bar.getBoundingClientRect().bottom + 8;
+    if (go) padB = Math.max(0, sec.clientHeight - go.getBoundingClientRect().top + 10);
+  }
+  const h = fitPic(sec, pic, g.ar, g.keep, padT, padB);
   const fl = $('#' + view + '-flame'); fl.hidden = !g.flame; if (g.flame) { fl.style.left = g.flame[0] + '%'; fl.style.top = g.flame[1] + '%'; fl.style.setProperty('--fz', g.fz || 1); }
   const wm = $('#' + view + '-warm'); if (wm) { wm.hidden = !g.flame; if (g.flame) { wm.style.left = g.flame[0] + '%'; wm.style.top = g.flame[1] + '%'; } }
   if (view === 'out') {
