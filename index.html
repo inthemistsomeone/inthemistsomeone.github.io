@@ -133,6 +133,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .wv .wvid.on{opacity:1}
 .wv .wvid::-webkit-media-controls{display:none!important}
 .wv .wp{position:absolute;max-width:none;max-height:none;display:block}
+.scn::before{content:"";position:absolute;inset:-48px;background:var(--fill,none) center/cover no-repeat;filter:blur(26px) brightness(.42);pointer-events:none}
 .sc-turn{position:absolute;top:22%;bottom:22%;width:46px;z-index:3;display:grid;place-items:center;padding:0;border:0;background:none;color:rgba(255,226,170,.85);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sc-turn[hidden]{display:none}
 .sc-turn.r{right:0}
@@ -302,7 +303,6 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .sh-btns a.pri{background:#d8b468;color:#2a1b0b;border-color:#d8b468}
 @media (prefers-reduced-motion:reduce){#shut,#shut .sh-box{transition:none}}
 .sc-bar #hall-snd{margin-left:auto}
-.scn::before{content:"";position:absolute;inset:-48px;background:var(--fill,none) center/cover no-repeat;filter:blur(26px) brightness(.42);pointer-events:none}
 </style>
 </head>
 <body class="booting">
@@ -353,5 +353,6 @@ html,body{overflow:hidden;overscroll-behavior:none}
  <p class="note cr" id="snd-cr"></p>
 </div>
 <script src="app.js?v=6df4160d"></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://inthemistsomeone.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.body.appendChild(s)})</script>
 </body>
 </html>
