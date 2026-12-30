@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16120e">
+<title>默燈館｜霧裡有人</title>
+<meta name="description" content="霧裡有人的小說館。《霧眠》文字版 2027 年 2 月 16 日開門，現在可以先到 YouTube 聽。">
+<link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon/icon-192.png">
+<link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="默燈館">
+<meta name="application-name" content="默燈館">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="霧裡有人">
+<meta property="og:title" content="默燈館｜霧裡有人">
+<meta property="og:description" content="霧裡有人的小說館。《霧眠》文字版 2027 年 2 月 16 日開門，現在可以先到 YouTube 聽。">
+<meta property="og:url" content="https://inthemistsomeone.github.io/">
+<meta property="og:image" content="https://inthemistsomeone.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+--night:#16120e;--ink:#efe6d6;--mute:#b8a990;--gold1:#f7e5ad;--gold2:#d6ad57;--gold3:#9a7230;
+--wood1:#6d4529;--wood2:#4b2d19;--wood3:#2f1c0f;--seal:#b3302a;
+--m-cloth:#24443c;--c-cloth:#1b3c57;--m-ac:#86c6b2;--c-ac:#7cc8d2;
+--rbg:#f7f6f2;--rink:#26231f;--rmute:#6e6a62;--rtint:#ebe7dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--rbg:#1b1814;--rink:#dccfb8;--rmute:#9d907b;--rtint:#25211b}}
+:root[data-theme=dark]{--rbg:#1b1814;--rink:#dccfb8;--rmute:#9d907b;--rtint:#25211b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.gilt{color:var(--gold2)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.gilt{background:linear-gradient(180deg,var(--gold1),var(--gold2) 45%,var(--gold3) 72%,#e6c979);-webkit-background-clip:text;background-clip:text;color:transparent}}
+#fin{position:fixed;inset:0;padding-bottom:var(--cut,0px)!important;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,6,4,.86);padding:20px}
+#fin[hidden]{display:none}
+#fin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fin h2{position:relative;margin:0;font:700 28px/1.3 var(--serif);text-align:center;letter-spacing:.1em}
+#fin p{position:relative;margin:0;color:var(--mute);text-align:center}
+html,body{overflow:hidden;overscroll-behavior:none}
+#cutprobe{position:fixed;left:0;bottom:0;width:2px;height:240px;opacity:0;pointer-events:none;z-index:-1}
+#boot{position:fixed;inset:0;z-index:70;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(110% 70% at 50% 30%,#2a2119,var(--night) 72%);transition:opacity .55s ease,visibility 0s linear .55s;padding:24px}
+#boot.off{opacity:0;visibility:hidden;pointer-events:none}
+#boot.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.fb{position:relative;width:132px;height:92px;perspective:520px}
+.fb .cv{position:absolute;top:-6px;bottom:-6px;width:72px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.06) 40%,rgba(0,0,0,.2)),var(--fbc,#24443c);box-shadow:inset 0 0 0 2px rgba(214,173,87,.55),inset 0 0 0 5px rgba(0,0,0,.25),0 14px 24px -8px rgba(0,0,0,.7)}
+.fb .cv.l{left:-6px}
+.fb .cv.r{right:-6px}
+.fb .lf{position:absolute;top:0;bottom:0;width:66px;background:linear-gradient(90deg,#e9dfca,#f6efe0 70%,#ddd1b8);border-radius:2px}
+.fb .lf.l{left:0;box-shadow:inset -6px 0 10px -6px rgba(0,0,0,.35)}
+.fb .lf.r{right:0;box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.35)}
+.fb .lf::before{content:"";position:absolute;inset:12px 12px;background:repeating-linear-gradient(90deg,rgba(60,48,32,.28) 0 1.5px,transparent 1.5px 9px)}
+.fb .pp{position:absolute;top:0;bottom:0;left:0;width:66px;transform-origin:100% 50%;background:linear-gradient(90deg,#efe6d3,#fbf6ea 70%,#e6dbc4);border-radius:2px;animation:fbturn 2.4s var(--ease-io) infinite;backface-visibility:visible}
+.fb .pp:nth-of-type(2){animation-delay:.42s}
+.fb .pp:nth-of-type(3){animation-delay:.84s}
+@keyframes fbturn{0%,8%{transform:rotateY(0);filter:brightness(1)}50%{filter:brightness(.78)}62%,100%{transform:rotateY(180deg);filter:brightness(.96)}}
+.bt{display:grid;justify-items:center;gap:10px}
+.bt b{font:700 20px/1.2 var(--serif);letter-spacing:.3em;padding-left:.3em;white-space:nowrap}
+.bt .bar{width:170px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.bt .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--gold3),var(--gold1));transition:transform .3s var(--ease-out)}
+.bt small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.fb .pp{animation:none;opacity:0}
+#boot,#home .roomwrap,#home .hfoot{transition:none}}
+.sndb{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.07);color:var(--mute);cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease}
+.sndb:active{transform:scale(.95)}
+.sndb svg{width:24px;height:24px;display:block}
+.sndb .w{opacity:0}
+.sndb .x{opacity:1}
+.sndb.on{color:var(--gold1)}
+.sndb.on .w{opacity:1}
+.sndb.on .x{opacity:0}
+.sndb[aria-expanded=true]{background:rgba(214,173,87,.22)}
+#sndp{position:fixed;z-index:65;top:calc(62px + env(safe-area-inset-top,0px));right:max(10px,calc(50vw - 270px));width:min(340px,calc(100vw - 20px));padding:16px 16px 12px;border-radius:18px;background:#221b14;color:var(--ink);border:1px solid rgba(214,173,87,.35);box-shadow:0 24px 50px -12px rgba(0,0,0,.75);transform-origin:calc(100% - 28px) 0;transition:opacity .18s ease,transform .22s var(--ease-out)}
+#sndp[hidden]{display:block;opacity:0;transform:scale(.95) translateY(-6px);pointer-events:none;visibility:hidden}
+#sndp h3{margin:0 0 6px;font:700 17px/1.3 var(--serif);letter-spacing:.12em;color:var(--gold1)}
+.srow2{padding:10px 0 6px;border-top:1px solid rgba(255,255,255,.08)}
+.srow2:first-of-type{border-top:0}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer}
+.shd .nm{display:grid;gap:1px}
+.shd .nm b{font:700 17px/1.3 var(--sans);white-space:nowrap}
+.shd .nm small{font-size:13px;color:var(--mute);white-space:nowrap}
+.tg{position:relative;flex:none;width:58px;height:34px}
+.tg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tg i{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.16);transition:background-color .2s ease;pointer-events:none}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#f3ead8;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+.tg input:checked+i{background:var(--gold2)}
+.tg input:checked+i::after{transform:translateX(24px)}
+.tg input:focus-visible+i{outline:3px solid var(--gold2);outline-offset:2px}
+.vl{display:flex;align-items:center;gap:10px;padding:4px 0 2px;transition:opacity .2s ease}
+.vl.dim{opacity:.45}
+.vl span{flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
+.vl input{flex:1;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
+.vl input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--gold2) var(--v,50%),rgba(255,255,255,.16) var(--v,50%))}
+.vl input::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,255,255,.16)}
+.vl input::-moz-range-progress{height:8px;border-radius:8px;background:var(--gold2)}
+.vl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#f3ead8;border:3px solid var(--gold2);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.vl input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f3ead8;border:3px solid var(--gold2);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+#sndp .note{margin:6px 0 0;font-size:13px;color:var(--mute)}
+#sndp .cr{margin-top:8px;padding-top:8px;border-top:1px solid rgba(214,173,87,.16);font-size:11.5px;line-height:1.55;color:rgba(239,227,200,.5)}
+#sndp .cr span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scn .sndb{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,200,130,.3);background:rgba(18,13,9,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#ead9b4}
+.scn .sndb svg{width:21px;height:21px}
+.sc-sb{position:absolute;z-index:4;top:calc(10px + env(safe-area-inset-top,0px));right:max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){#sndp{transition:none}}
+.scn{position:fixed;left:0;top:0;width:100%;height:calc(100dvh - var(--hid,0px));overflow:hidden;background:#0a0807;color:#efe3c8;z-index:5;-webkit-user-select:none;user-select:none}
+.scn[hidden]{display:none}
+.sc-pic{position:absolute;container-type:size;transform-origin:50% 50%;will-change:transform}
+.sc-img,.wv .wp{-webkit-user-drag:none;user-select:none}
+#hall{touch-action:pan-y pinch-zoom}
+.sc-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.scn .sc-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(6,5,4,.55))}
+.sc-flame{position:absolute;width:calc(9cqh * var(--fz,1));height:calc(9cqh * var(--fz,1));margin:calc(-4.5cqh * var(--fz,1)) 0 0 calc(-4.5cqh * var(--fz,1));border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.6),rgba(255,160,70,.22) 45%,rgba(255,140,50,0) 75%);mix-blend-mode:screen;pointer-events:none;animation:scFlick 3.4s ease-in-out infinite}
+.sc-flame[hidden],.sc-warm[hidden]{display:none}
+#hall .sc-flame{animation:lampFlick 2.9s linear infinite;filter:brightness(calc(.45 + .75 * var(--lamp,1)));width:calc(9cqh * var(--fz,1) * (.7 + .4 * var(--lamp,1)));height:calc(9cqh * var(--fz,1) * (.7 + .4 * var(--lamp,1)));margin:calc(-4.5cqh * var(--fz,1) * (.7 + .4 * var(--lamp,1))) 0 0 calc(-4.5cqh * var(--fz,1) * (.7 + .4 * var(--lamp,1)))}
+#hall .sc-dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 30% at 50% 62%,rgba(6,4,3,calc(var(--dim,0) * .35)),rgba(6,4,3,var(--dim,0)) 85%);transition:background .9s ease}
+.sc-warm{position:absolute;width:150cqh;height:110cqh;margin:-55cqh 0 0 -75cqh;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,180,90,calc(.06 + .2 * var(--lamp,1))),rgba(255,150,60,calc(.02 + .07 * var(--lamp,1))) 55%,transparent);mix-blend-mode:screen;animation:warmFlick 3.7s linear infinite}
+@keyframes lampFlick{0%{opacity:.9;transform:scale(1)}7%{opacity:1;transform:scale(1.07) translateX(1%)}13%{opacity:.8;transform:scale(.95)}21%{opacity:.97;transform:scale(1.03) translateX(-1%)}34%{opacity:.86;transform:scale(.98)}46%{opacity:1;transform:scale(1.06)}52%{opacity:.78;transform:scale(.94) translateX(1%)}63%{opacity:.95;transform:scale(1.02)}78%{opacity:.84;transform:scale(.97) translateX(-1%)}88%{opacity:1;transform:scale(1.05)}100%{opacity:.9;transform:scale(1)}}
+@keyframes warmFlick{0%{opacity:.85}11%{opacity:1}19%{opacity:.7}33%{opacity:.95}47%{opacity:.78}58%{opacity:1}71%{opacity:.74}86%{opacity:.93}100%{opacity:.85}}
+.wv{position:absolute;overflow:hidden;pointer-events:none}
+.wv .wm{position:absolute;inset:0;--mx:linear-gradient(90deg,transparent 0 1.2%,#000 1.9% 47.2%,transparent 47.9% 52.4%,#000 53.1% 98.2%,transparent 98.9%);--my:linear-gradient(180deg,transparent 0 1%,#000 1.6% 30.4%,transparent 31% 34.6%,#000 35.2% 64.4%,transparent 65% 68.8%,#000 69.4% 98.8%,transparent 99.4%);-webkit-mask-image:var(--mx),var(--my);-webkit-mask-composite:source-in;mask-image:var(--mx),var(--my);mask-composite:intersect}
+.wv .wvid{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.wv .wvid.on{opacity:1}
+.wv .wvid::-webkit-media-controls{display:none!important}
+.wv .wp{position:absolute;max-width:none;max-height:none;display:block}
+.sc-turn{position:absolute;top:22%;bottom:22%;width:46px;z-index:3;display:grid;place-items:center;padding:0;border:0;background:none;color:rgba(255,226,170,.85);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sc-turn[hidden]{display:none}
+.sc-turn.r{right:0}
+.sc-turn.l{left:0}
+.sc-turn svg{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(255,190,110,.7));animation:turnHint 2.6s ease-in-out infinite}
+.sc-turn.l svg{animation-name:turnHintL}
+@keyframes turnHint{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(4px);opacity:1}}
+@keyframes turnHintL{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#hall .sc-flame,.sc-warm,.wv *,.sc-turn svg{animation:none!important}
+.wv .wvid{display:none}}
+@keyframes scFlick{0%,100%{opacity:.85;transform:scale(1)}23%{opacity:1;transform:scale(1.06)}41%{opacity:.78;transform:scale(.97)}67%{opacity:.95;transform:scale(1.03)}}
+.sc-fog{position:absolute;inset:-20%;pointer-events:none;filter:blur(22px);opacity:.5}
+.sc-fog.a{background:radial-gradient(40% 22% at 20% 70%,rgba(200,205,212,.35),transparent 70%),radial-gradient(35% 20% at 80% 30%,rgba(200,205,212,.28),transparent 70%);animation:scDrift 38s linear infinite}
+.sc-fog.b{background:radial-gradient(45% 18% at 60% 82%,rgba(210,212,218,.3),transparent 70%);animation:scDrift 52s linear infinite reverse}
+@keyframes scDrift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.sc-roof{position:absolute;pointer-events:none;overflow:visible}
+.sc-roof i{position:absolute;inset:-30% -25%;filter:blur(14px);opacity:.75}
+.sc-roof i:first-child{background:radial-gradient(38% 42% at 30% 55%,rgba(206,212,220,.55),transparent 72%),radial-gradient(30% 36% at 72% 45%,rgba(200,206,214,.45),transparent 72%);animation:roofA 26s ease-in-out infinite alternate}
+.sc-roof i:last-child{background:radial-gradient(42% 30% at 58% 62%,rgba(214,218,224,.42),transparent 72%),radial-gradient(26% 30% at 12% 40%,rgba(205,210,218,.38),transparent 72%);animation:roofB 34s ease-in-out infinite alternate}
+@keyframes roofA{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+@keyframes roofB{from{transform:translateX(6%) translateY(4%)}to{transform:translateX(-6%) translateY(-3%)}}
+@media (prefers-reduced-motion:reduce){.sc-roof i{animation:none}}
+.sc-sign{position:absolute;display:grid;place-items:center;pointer-events:none}
+.sc-sign span{opacity:0;font:700 calc(var(--sh) * .58)/1 var(--serif);letter-spacing:.5em;text-indent:.5em;white-space:nowrap;filter:drop-shadow(0 1px 1px rgba(0,0,0,.8)) drop-shadow(0 0 6px rgba(255,190,110,.25))}
+.sc-door{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sc-door::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(240,210,150,0);transition:box-shadow .25s ease,background-color .25s ease}
+@media (hover:hover) and (pointer:fine){.sc-door:hover::after{box-shadow:inset 0 0 0 2px rgba(240,210,150,.55);background-color:rgba(255,220,160,.06)}}
+.sc-door:focus-visible::after{box-shadow:inset 0 0 0 3px rgba(240,210,150,.9)}
+.sc-door:active{transform:scale(.985);transition:transform .14s var(--ease-out)}
+.sc-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 16px calc(14px + var(--cut,0px) - var(--hid,0px) + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(8,6,5,.88),rgba(8,6,5,.55) 55%,rgba(8,6,5,0))}
+.sc-go{font:700 18px/1 var(--serif);letter-spacing:.3em;text-indent:.3em;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(232,200,130,.6);background:linear-gradient(180deg,rgba(64,46,26,.92),rgba(36,26,16,.92));color:#f3e2bd;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,180,.18);cursor:pointer;touch-action:manipulation;transition:transform .16s var(--ease-out)}
+.sc-go:active{transform:scale(.97)}
+#out .sc-foot{padding-bottom:calc(34px + var(--cut,0px) - var(--hid,0px) + env(safe-area-inset-bottom,0px))}
+.sc-bar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 26px;background:linear-gradient(to bottom,rgba(8,6,5,.85),rgba(8,6,5,.45) 60%,rgba(8,6,5,0))}
+.sc-bar h1{margin:0;font:700 26px/1.1 var(--serif);letter-spacing:.08em;white-space:nowrap}
+.sc-back,.hback{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(232,200,130,.35);background:rgba(30,22,14,.7);color:#efe3c8;font:600 15px/1 var(--sans,inherit);cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:transform .16s var(--ease-out)}
+.sc-back:active,.hback:active{transform:scale(.96)}
+.sc-back svg,.hback svg{width:16px;height:16px}
+.plq{position:absolute;display:grid;place-items:center;pointer-events:none;font:700 max(11px,calc(var(--ph) * .74))/1 var(--serif);letter-spacing:.24em;text-indent:.24em;color:#1e1206;white-space:nowrap;text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.sc-door.soon{cursor:default}
+.sc-tip{position:absolute;left:50%;bottom:calc(22px + var(--cut,0px) - var(--hid,0px) + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;margin:0;padding:10px 18px;border-radius:999px;background:#f0e0b5;color:#24170a;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:opacity .2s ease,transform .3s var(--ease-out);pointer-events:none;z-index:4}
+.sc-tip.on{opacity:1;transform:translate(-50%,0)}
+.sc-glow{position:absolute;pointer-events:none;opacity:0;border-radius:4px;mix-blend-mode:screen}
+.scn.go .sc-pic{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.scn.go .sc-glow.lit{transition:opacity .7s ease .15s;opacity:1}
+.scn.go .sc-bar,.scn.go .sc-foot,.scn.go .dlab{transition:opacity .3s ease;opacity:0}
+.scn.go .sc-turn{transition:opacity .3s ease;opacity:0;pointer-events:none}
+#veil{position:fixed;inset:0;z-index:60;background:#0a0807;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#veil.on{opacity:1}
+.scn.in .sc-pic{animation:scIn 1.1s var(--ease-out) both}
+@keyframes scIn{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sc-flame,.sc-fog{animation:none}
+.scn.go .sc-pic{transition:none}
+.scn.in .sc-pic{animation:none}}
+.sc-bar .sc-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sc-bar .sc-fl{font-size:12px;letter-spacing:.18em;color:rgba(239,227,200,.78);white-space:nowrap}
+.sc-stair{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc-stair .lk{position:absolute;inset:-8%;background:radial-gradient(closest-side,rgba(8,6,5,.6),rgba(8,6,5,.35) 60%,rgba(8,6,5,0));transition:opacity .8s ease}
+#prolog{position:fixed;inset:0;z-index:62;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#100c08,#040302 75%);color:#e8dbc0;cursor:pointer;-webkit-user-select:none;user-select:none;padding:24px 16px calc(24px + var(--cut,0px))}
+#prolog[hidden]{display:none}
+#prolog.out{opacity:0;transition:opacity .8s ease}
+.pl-in{--em:min(calc((100vw - 40px) / 10.4),4.9dvh,48px);display:flex;flex-direction:column;align-items:center}
+.pl-lines{display:flex;flex-direction:column;align-items:center;gap:calc(var(--em) * .42)}
+.pl-lines svg{display:block;height:var(--em);width:auto;fill:currentColor;overflow:visible;clip-path:inset(-10% 100% -10% 0);opacity:.2;filter:drop-shadow(0 0 6px rgba(255,200,130,.18))}
+.pl-lines svg.gap{margin-top:calc(var(--em) * .55)}
+#prolog.run .pl-lines svg{animation:plInk 1.1s var(--ease-out) forwards;animation-delay:calc(var(--i) * .9s + .5s)}
+#prolog.all .pl-lines svg{animation:none;clip-path:inset(-10% -2% -10% 0);opacity:1}
+@keyframes plInk{to{clip-path:inset(-10% -2% -10% 0);opacity:1}}
+.pl-chs{display:flex;gap:14px;justify-content:center;margin-top:max(calc(var(--em) * .9),18px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .6s ease,transform .6s var(--ease-out)}
+#prolog.done .pl-chs{opacity:1;transform:none;pointer-events:auto}
+.pl-ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:132px;min-height:76px;padding:10px 8px 9px;border-radius:14px;border:1px solid rgba(232,219,192,.32);background:rgba(255,236,200,.04);color:#efe2c6;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .16s var(--ease-out),background-color .2s ease,border-color .2s ease}
+.pl-ch:active{transform:scale(.97)}
+.pl-ch:focus-visible{outline:2px solid #f3d9a4;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.pl-ch:hover{background:rgba(255,236,200,.1);border-color:rgba(243,217,164,.6)}}
+.pl-ch .g{display:block;height:30px;color:#f5e6c6}
+.pl-ch .g svg{display:block;height:100%;width:auto;fill:currentColor;overflow:visible}
+.pl-ch small{font-size:13px;letter-spacing:.08em;color:rgba(232,219,192,.62);white-space:nowrap}
+#pl-eye{border-color:rgba(243,217,164,.55);background:rgba(255,220,160,.09)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#hall.lighting .sc-flame,#hall.lighting .sc-warm{animation:none;opacity:0}
+#hall.lit-up .sc-flame{animation:lightUp 1.4s var(--ease-out) both,lampFlick 2.9s linear 1.4s infinite}
+#hall.lit-up .sc-warm{animation:lightUp 1.8s ease both,warmFlick 3.7s linear 1.8s infinite}
+#hall.lighting .sc-pic{filter:brightness(.35)}
+#hall.lit-up .sc-pic{transition:filter 1.6s ease;filter:none}
+@keyframes lightUp{from{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#prolog .pl-lines svg{animation:none!important;clip-path:none;opacity:1}
+#hall.lit-up .sc-flame,#hall.lit-up .sc-warm{animation:none}}
+.plq{color:#f7e8c2!important;text-shadow:0 1px 1px rgba(20,10,2,.95),0 0 3px rgba(20,10,2,.8),0 0 8px rgba(255,200,120,.25)!important}
+#intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#15110d,#070605 75%);color:#e9dcc3;cursor:pointer;-webkit-user-select:none;user-select:none;--s:min(78vw,54dvh,520px);--dy:calc(var(--s) * .08 - 77px - env(safe-area-inset-bottom,0px) / 2 - var(--cut,0px) / 2)}
+#intro.gone{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.in-scene{position:relative;width:var(--s);aspect-ratio:1;margin-top:calc(var(--s) * -.12 + var(--dy) * 2);-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);opacity:.5}
+.in-lamp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92)}
+.in-lamp.off{filter:brightness(.5)}
+.in-dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 49.6%,rgba(7,6,5,0) 0,rgba(7,6,5,0) 9%,rgba(7,6,5,.55) 30%,rgba(7,6,5,.9) 62%)}
+#intro.live .in-flame,#intro.live .in-lamp.off{animation:none!important}
+#intro.live .in-flame,#intro.live .in-lamp.off,#intro.live .in-dim{will-change:opacity,transform}
+.in-flame{position:absolute;left:50%;top:49.6%;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.95),rgba(255,160,70,.45) 38%,rgba(255,140,50,0) 70%);mix-blend-mode:screen;transform-origin:50% 80%;opacity:0}
+.in-fog{position:absolute;inset:-25%;pointer-events:none;opacity:0;filter:blur(18px)}
+.in-fog.a{opacity:.38;background:radial-gradient(40% 30% at 30% 45%,rgba(205,208,214,.55),transparent 70%),radial-gradient(45% 35% at 72% 58%,rgba(190,195,205,.5),transparent 70%)}
+.in-fog.b{opacity:.32;background:radial-gradient(50% 28% at 55% 38%,rgba(215,215,220,.45),transparent 70%),radial-gradient(35% 30% at 20% 70%,rgba(200,200,210,.4),transparent 70%)}
+.in-fog.c{background:radial-gradient(28% 55% at 30% 50%,rgba(210,212,218,.55),transparent 70%)}
+.in-mark{position:absolute;left:calc(50% + var(--s) * .34);top:calc(50% - var(--s) * .52 + var(--dy));width:calc(var(--s) * .075);min-width:22px;aspect-ratio:50/180;color:#efe6d2;clip-path:inset(0 0 100% 0)}
+.in-mark svg{display:block;width:100%;height:100%}
+.in-line{position:absolute;left:0;right:0;top:calc(50% + var(--s) * .4 + var(--dy));margin:0;text-align:center;font:500 clamp(16px,2.4vh,21px)/1.6 var(--serif);letter-spacing:.28em;color:#e9dcc3;opacity:0}
+.in-note span{display:inline-block}
+.in-foot{position:absolute;left:16px;right:16px;bottom:calc(18px + var(--cut,0px) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.in-note{margin:0 auto;max-width:34em;text-align:center;font-size:13.5px;line-height:1.7;color:rgba(236,224,200,.82)}
+.in-cr{margin:-8px auto 0;max-width:46em;text-align:center;font-size:12px;line-height:1.6;color:rgba(233,220,195,.56);letter-spacing:.02em}
+.in-cr span{display:inline-block;margin:0 .35em}
+.in-cr a{color:inherit;text-decoration:underline;text-decoration-color:rgba(233,220,195,.3);text-underline-offset:2px;padding:4px 0}
+.in-go{margin:0;font:500 15px/1.4 var(--serif);letter-spacing:.32em;text-indent:.32em;color:#efe0bd;white-space:nowrap;animation:inPulse 2.4s ease-in-out infinite alternate;transition:opacity .35s ease}
+#intro.run .in-go{opacity:0;animation:none}
+#intro.set .in-go{opacity:1;animation:inPulse 2.4s ease-in-out .5s infinite alternate backwards}
+@keyframes inPulse{from{opacity:.42}to{opacity:.95}}
+#intro.run .in-scene{animation:inScene 1.5s var(--ease-out) .3s forwards}
+#intro.run .in-lamp.off{animation:inOut 1.3s ease .25s forwards}
+#intro.run .in-flame{animation:inSpark .9s var(--ease-out) .2s forwards,inBreath 2.6s ease-in-out 1.1s infinite alternate}
+#intro.run .in-fog.a{animation:inFogA 4.6s ease-out forwards}
+#intro.run .in-fog.b{animation:inFogB 4.6s ease-out forwards}
+#intro.run .in-mark{animation:inInk 1s var(--ease-out) 2.05s forwards}
+#intro.run .in-line{animation:inFade .9s ease 2.45s forwards}
+#intro.run.fin *{animation-delay:-30s!important}
+#intro.run.fin .in-go{animation:none!important}
+@keyframes inScene{from{opacity:.5;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes inOut{to{opacity:0}}
+@keyframes inSpark{0%{opacity:0;transform:scale(.1)}40%{opacity:1;transform:scale(1.25)}100%{opacity:.85;transform:scale(1)}}
+@keyframes inBreath{from{opacity:.85;transform:scale(1)}to{opacity:.62;transform:scale(.92)}}
+@keyframes inFogA{0%{opacity:.38;transform:translateX(0)}22%{opacity:.85}60%{opacity:.55}100%{opacity:.22;transform:translateX(-7%)}}
+@keyframes inFogB{0%{opacity:.32;transform:translateX(0)}22%{opacity:.8}60%{opacity:.45}100%{opacity:.18;transform:translateX(6%)}}
+@keyframes inInk{to{clip-path:inset(0 0 0 0)}}
+@keyframes inFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.in-go{animation:none}
+#intro.set .in-go{animation:none}
+#intro.run .in-lamp.off{opacity:0}
+#intro.run *{animation:none!important}
+#intro.run .in-scene,#intro.run .in-name,#intro.run .in-line,#intro.run .in-flame{opacity:1}
+#intro.run .in-mark{clip-path:none}
+#intro.run .in-fog.a,#intro.run .in-fog.b{opacity:.2}}
+@container (max-height:480px){.fp.title .tz{margin-inline-start:0}.fp.title .imp{width:24px}}
+@container (min-aspect-ratio:3/2){.fp.title .tps{right:calc(10px + (100% - 20px) * .4);height:min(calc(var(--th,21) * 1.55cqh),calc(26cqw / var(--ar,1)))}}
+.shut-tag{position:absolute;width:0;height:0;pointer-events:none;z-index:2;--th:7px}
+.shut-tag .st-sw{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(1.5deg);animation:tagSway 7s ease-in-out infinite alternate}
+.shut-tag .st-cord{position:absolute;left:-.6px;top:0;width:1.2px;height:calc(var(--th) * 1.9);background:linear-gradient(#b89f74,#8a6d42);box-shadow:0 0 2px rgba(0,0,0,.55)}
+.shut-tag .st-card{position:absolute;left:calc(var(--th) * -1.95);top:calc(var(--th) * 1.75);width:calc(var(--th) * 3.9);padding:calc(var(--th) * 1.05) 0 calc(var(--th) * .75);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;gap:calc(var(--th) * .3);border-radius:2px;background:linear-gradient(170deg,#dccaa3,#c3a979 70%,#ad9164);box-shadow:0 calc(var(--th) * .35) calc(var(--th) * .7) rgba(0,0,0,.6),inset 0 0 0 1px rgba(110,78,36,.3);filter:brightness(.7) saturate(.92)}
+.shut-tag .st-card::before{content:"";position:absolute;left:50%;top:calc(var(--th) * .35);width:calc(var(--th) * .45);height:calc(var(--th) * .45);margin-left:calc(var(--th) * -.225);border-radius:50%;background:#5c4424;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.shut-tag b{display:block;font:700 max(10px,calc(var(--th) * 1.25))/1 var(--serif);letter-spacing:.12em;color:#2a180a;white-space:nowrap}
+.shut-tag small{display:block;font:700 max(9px,calc(var(--th) * 1.05))/1 var(--serif);letter-spacing:.18em;color:#7a2418;white-space:nowrap;padding-top:calc(var(--th) * 2.1)}
+@keyframes tagSway{from{transform:rotate(1.5deg)}to{transform:rotate(-2deg)}}
+.shut-tag.swing .st-sw{animation:tagKnock .9s cubic-bezier(.3,.7,.4,1),tagSway 7s ease-in-out .9s infinite alternate}
+@keyframes tagKnock{0%{transform:rotate(1.5deg)}20%{transform:rotate(-10deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.shut-tag .st-sw,.shut-tag.swing .st-sw{animation:none}}
+#shut{position:fixed;left:0;top:0;width:100%;height:calc(100dvh - var(--hid,0px));z-index:58;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 50% at 50% 50%,rgba(60,40,16,.6),rgba(8,6,4,.88));color:#f2e4c4;text-align:center;opacity:0;transition:opacity .26s ease}
+#shut[hidden]{display:none}
+#shut.on{opacity:1}
+#shut .sh-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:26em;transform:translateY(10px) scale(.97);transition:transform .4s var(--ease-out)}
+#shut.on .sh-box{transform:none}
+#shut h2{margin:0;font:700 clamp(30px,5vh,42px)/1.15 var(--serif);letter-spacing:.16em;text-indent:.16em}
+#shut .sh-line{width:min(56vw,260px);height:2px;background:linear-gradient(90deg,transparent,#f3d48e,transparent)}
+#shut .sh-date{margin:0;font:700 clamp(19px,2.8vh,23px)/1.3 var(--serif);letter-spacing:.08em;color:#f3d48e;white-space:nowrap}
+#shut .sh-text{margin:0;font-size:16px;line-height:1.8;color:rgba(242,228,196,.88)}
+#shut .sh-text span{display:inline-block}
+#shut .sh-btns{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#shut .sh-btns button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(232,200,130,.45);background:rgba(36,26,16,.9);color:#f2e4c4;font:700 16px/1 var(--serif);letter-spacing:.12em;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--ease-out)}
+#shut .sh-btns button:active{transform:scale(.97)}
+.sh-btns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(232,200,130,.45);background:rgba(36,26,16,.9);color:#f2e4c4;font:700 16px/1 var(--serif);letter-spacing:.12em;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--ease-out)}
+.sh-btns a:active{transform:scale(.97)}
+.sh-btns a.pri{background:#d8b468;color:#2a1b0b;border-color:#d8b468}
+@media (prefers-reduced-motion:reduce){#shut,#shut .sh-box{transition:none}}
+.sc-bar #hall-snd{margin-left:auto}
+</style>
+</head>
+<body class="booting">
+<div id="intro" aria-hidden="true">
+ <div class="in-scene"><img class="in-lamp" src="tex/lamp.webp" alt="" decoding="async"><img class="in-lamp off" src="tex/lamp-off.webp" alt="" decoding="async"><i class="in-flame"></i><i class="in-dim"></i></div>
+ <i class="in-fog a"></i><i class="in-fog b"></i><i class="in-fog c"></i>
+ <div class="in-mark"><svg viewBox="0 0 50 180" aria-hidden="true"><use href="#sealB"/></svg></div>
+ <p class="in-line">你看見的，不一定是全部。</p>
+ <div class="in-foot"><p class="in-go" id="in-go">點亮油燈</p><p class="in-note"><span>故事為原創，文字由 AI 撰寫、作者潤飾；</span><span>插圖為 AI 繪製。人物與事件純屬虛構。</span></p><p class="in-cr"><span>配樂《The Spaces Between》<a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener" tabindex="-1">Scott Buckley</a></span> <span><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener" tabindex="-1">CC BY 4.0</a>・默燈館剪輯</span></p></div>
+</div>
+<div id="boot" class="on" role="status" aria-live="polite"><div class="fb" aria-hidden="true"><i class="cv l"></i><i class="cv r"></i><i class="lf l"></i><i class="lf r"></i><i class="pp"></i><i class="pp"></i><i class="pp"></i></div><div class="bt"><b class="gilt" id="boot-t">書房整理中</b><div class="bar"><i id="boot-bar"></i></div><small id="boot-n">&nbsp;</small></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="sealRough" x="-10%" y="-10%" width="120%" height="120%">  <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="5" result="n"/>  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/> </filter>
+ </defs>
+ <symbol id="sealB" viewBox="0 0 50 180"><g fill="currentColor" filter="url(#sealRough)"><path d="M24.41 35V34.82Q25.34 33.11 25.95 31.27Q26.55 29.43 26.94 27.58H26.8Q26.12 27.9 25.48 28.1Q24.84 28.29 24.09 28.4Q24.02 28.04 23.98 27.69Q23.95 27.33 23.77 27.01Q24.41 26.58 25.11 26.14Q25.8 25.69 26.48 25.3V25.12L28.09 24.23Q28.34 23.91 28.46 23.5Q28.59 23.09 28.59 22.59L28.51 22.34H28.34V21.77H27.69L27.27 21.87L25.91 21.62L24.84 23.58V22.84Q25.16 20.87 25.41 18.88Q25.66 16.88 25.98 14.92L25.8 14.35Q26.12 14.35 26.34 14.18Q26.55 14.02 26.8 13.77L27.37 12.06Q26.87 11.42 26.55 10.65Q26.23 9.89 26.23 8.99H25.91L25.23 9.39V9.57L24.59 10.21L24.52 12.31L24.59 12.56L24.41 13.31L24.09 13.38Q24.02 13.56 23.89 13.72Q23.77 13.88 23.52 13.77L22.88 13.31L21.91 15.34H22.31L22.38 15.09H22.63Q22.95 15.42 23.36 15.45Q23.77 15.49 24.09 15.74V15.91L22.56 16.99L22.13 17.2L21.99 17.45L21.17 18.27V18.45L22.13 18.77V18.84L21.99 19.16H21.74L21.66 19.41L20.67 19.91V20.05Q20.09 20.23 19.65 20.55Q19.2 20.87 18.7 21.19V21.37H18.88L20.77 20.73Q20.84 20.48 21.13 20.48Q21.41 20.48 21.66 20.48V20.3H21.81V20.23H22.06L24.02 20.87L23.84 20.98V21.19L23.52 21.3V21.55L23.2 21.62V21.77L22.88 21.87L22.63 21.77L21.49 22.76H21.24V23.01H21.09L20.92 23.98L20.99 24.05V27.65L20.42 33.04H20.27L20.02 33.54L19.77 33.61L18.06 31.97L17.92 30.33L17.99 28.86L17.92 28.47H17.99Q18.24 29.29 18.44 30.06Q18.63 30.83 18.88 31.58H19.27Q19.63 30.83 19.67 29.97Q19.7 29.11 19.7 28.22Q19.63 27.33 19.58 26.38Q19.52 25.44 19.38 24.55H19.13Q18.13 26.51 17.33 28.51Q16.53 30.51 15.39 32.4H15.21L15.14 32.61L14.82 32.72V32.54Q15.85 30.33 16.42 28.01Q16.99 25.69 17.35 23.26H17.17L13 25.55L12.6 24.3Q13.17 24.3 13.58 23.94Q13.99 23.58 14.49 23.41V23.26Q15.21 22.84 15.87 22.3Q16.53 21.77 17.24 21.37L17.42 20.98L18.38 20.48L18.49 20.3L18.95 19.84L19.2 19.09L19.13 18.84H18.95V18.7L20.2 18.02L20.27 17.88H20.42V17.56H20.52V17.38H19.95Q19.27 17.77 18.6 17.98Q17.92 18.2 17.1 18.27L16.03 17.7Q17.17 17.45 18.22 16.93Q19.27 16.41 20.34 15.99V15.84L19.45 14.77V14.35L19.63 13.77H19.77Q19.95 13.06 20.11 12.28Q20.27 11.49 20.2 10.6Q19.85 10.21 19.45 9.92Q19.06 9.64 18.63 9.39H19.27V9.14Q20.02 9.07 20.79 8.85Q21.56 8.64 22.31 8.49V8.32L22.7 8.25L22.81 7.17L22.7 6.78Q21.74 6.53 20.75 6.34Q19.77 6.14 19.06 5.39Q20.52 5.46 21.9 5.3Q23.27 5.14 24.52 4.5L24.59 4.32L25.73 4L27.44 4.5V4.75L26.62 5.46L24.02 6.21V6.53L24.52 6.85L24.66 7.92L25.23 8Q27.12 7.5 29.08 7.26Q31.05 7.03 33.08 7.03Q34.22 7.03 35.31 7.19Q36.4 7.35 37.33 7.92L37.4 8.17H37.15L37.08 8.49L35.51 8.82V8.99L34.93 9.57Q34.61 9.57 34.36 9.8Q34.11 10.03 33.79 10.21L33.33 10.53Q32.9 11.03 32.42 11.31Q31.94 11.6 31.44 11.74V11.67L31.94 11.1L32.26 10.92Q32.83 10.28 33.19 9.51Q33.54 8.74 33.9 7.92H32.4L31.44 8.07L31.19 8Q30.48 8.07 29.73 8.07Q28.98 8.07 28.41 8.42Q28.26 8.89 28.05 9.33Q27.84 9.78 27.84 10.28L28.59 11.42Q28.91 11.67 29.19 11.96Q29.48 12.24 29.55 12.63L29.16 13.31L28.66 13.45L28.41 13.77H28.19V13.95L27.19 14.45V14.59L27.76 14.92L27.94 15.84L27.62 17.88H27.76Q28.76 17.56 29.66 16.9Q30.55 16.24 31.51 15.91V15.74H32.26V15.67H32.83L33.22 15.74V15.91L32.33 16.88H32.19L32.08 17.13H31.94V17.31L31.51 17.56L31.37 18.13L31.51 19.98H32.4L33.97 19.66L35.61 20.62L34.79 20.98V21.12H34.54V21.3Q33.72 21.44 33.03 21.94Q32.33 22.44 31.62 22.84L30.87 24.8H31.19L31.76 24.62L31.83 24.41H32.08L32.58 24.48L32.65 24.23H33.22L35.26 24.87L35.36 25.44Q35.18 27.4 34.58 29.15Q33.97 30.9 33.08 32.54L32.4 32.79V32.97Q32.19 33.11 31.85 33.14Q31.51 33.18 31.19 33.18L30.55 32.97V32.79L29.98 32.54L29.55 32.15V31.97L29.33 31.9L28.09 30.18H27.84V30.33H27.69L26.55 32.15L25.66 33.18L24.84 34.5ZM31.76 30.75Q32.26 29.68 32.42 28.47Q32.58 27.26 32.51 25.94L32.4 25.76H31.94L30.48 26.19L30.05 27.08L29.33 27.9L28.51 29.29Q28.76 29.29 28.96 29.33Q29.16 29.36 29.16 29.61Q29.48 29.93 29.85 30.18Q30.23 30.43 30.62 30.51V30.68L31.51 30.9ZM27.62 26.12V25.55H27.44L25.66 26.83H25.91ZM19.77 22.91V22.84L20.02 22.12H19.7L18.88 22.44V22.69Q19.13 22.59 19.33 22.67Q19.52 22.76 19.7 23.01ZM26.48 21.55V21.37Q27.27 21.19 28.09 20.91Q28.91 20.62 29.73 20.41Q29.98 19.98 30.01 19.5Q30.05 19.02 30.05 18.45H29.91Q29.41 18.77 28.87 18.89Q28.34 19.02 27.76 18.91L27.19 18.77V18.91H27.05L26.8 19.91H26.62Q26.55 20.3 26.34 20.71Q26.12 21.12 25.98 21.55ZM14.96 14.92 14.71 14.52H14.57L13.67 13.13L13.75 12.88L13.57 12.56L13.92 12.31V11.6L13.57 10.78L13.92 10.85V10.78H13.99L15.64 11.92L15.85 13.06L15.71 13.88L15.78 14.27H15.64L15.46 14.7ZM21.17 14.35Q21.56 13.88 22.02 13.47Q22.49 13.06 22.49 12.42H22.31L21.91 11.35L22.38 11.92H22.63L22.7 9.89L22.38 9.78L21.41 9.96V10.14L21.66 10.71Q21.41 11.6 21.17 12.45Q20.92 13.31 20.99 14.35L21.09 14.45Z"/><path d="M16.08 68 14.41 66.63V66.24L14.5 65.73H14.71L14.88 64.44V59.08Q14.8 57.88 14.6 56.66Q14.41 55.44 14.02 54.32L13.29 54.24Q12.82 55.14 12.12 55.82Q11.41 56.51 10.85 57.32H10.64L10.25 58.01L9.35 58.91Q8.84 59 8.54 59.38Q8.24 59.77 7.76 59.68V59.6L10.85 54.84H11.02Q12.14 52.86 13.36 50.98Q14.58 49.09 15.48 47.08H15.31Q14.11 47.8 12.87 48.6Q11.62 49.39 10.25 49.69L9.65 48.49L9.82 47.98H10.04Q11.71 45.62 13.85 43.39Q16 41.16 17.07 38.46L15.18 37.6V37.39L14.5 37.09V37H16.6Q17.28 37.17 17.97 37.43Q18.65 37.69 19.25 38.07V38.37H19.47L19.64 38.76H19.47L19.25 39.06L18.74 39.96L15.48 43.35H15.31L14.88 44.03L12.52 46.99H12.69Q13.89 46.09 15.14 45.15Q16.38 44.2 17.67 43.52Q17.58 43.22 17.73 42.98Q17.88 42.75 17.97 42.53H19.04Q19.77 42.75 20.41 42.94Q21.06 43.13 21.74 43.35L22.04 44.03L20.54 44.33L20.46 44.8H20.24L20.15 45.1H19.94L19.85 45.49H19.64L19.55 45.79L19.17 46.09V46.3H18.95L18.65 46.99H18.48L17.67 48.28H17.45Q17.15 48.96 16.66 49.67Q16.17 50.38 15.78 51.06L15.01 52.05H14.71L14.28 52.86L14.02 52.95L13.59 53.94Q14.41 54.02 15.14 54.32Q15.87 54.62 16.47 55.31Q16.68 55.52 16.68 55.87Q16.68 56.21 16.77 56.51Q17.75 56.72 18.76 57.02Q19.77 57.32 20.63 57.8L21.14 58.61L21.06 58.78H20.84L20.46 58.7L20.33 59L19.94 59.08L18.95 58.61V59H18.87Q18.87 58.78 18.68 58.63Q18.48 58.48 18.27 58.48L16.68 57.58Q16.47 58.91 16.42 60.28Q16.38 61.65 16.38 63.07L16.47 64.06L16.38 64.14L16.47 64.83L16.38 66.71L16.6 67.83ZM33.75 66.54V66.24L36.41 62.85H34.9Q33.15 63.07 31.56 63.65Q29.97 64.23 28.47 64.96L27.4 64.53L26.89 63.76L26.5 63.15H26.59V62.94L27.1 62.77V62.55Q27.57 62.47 28.02 62.17Q28.47 61.87 28.86 61.48L29.07 60.88L28.39 60.2L27.87 59.98V58.4L27.96 58.1Q27.96 57.32 27.77 56.68Q27.57 56.04 27.27 55.44Q27.96 54.84 28.71 54.34Q29.46 53.85 30.27 53.64L30.45 51.96H29.76L29.37 51.15L28.69 50.76V50.38L28.77 50.16H28.99L29.16 49.86Q29.67 49.56 30.02 49.18Q30.36 48.79 30.66 48.28V47.5L30.45 45.49H30.06Q29.46 45.7 28.82 46Q28.17 46.3 27.49 46.3V46.52L27.79 47.08H27.96Q28.26 47.5 28.56 47.96Q28.86 48.41 28.86 48.88H28.56L27.96 48.79V48.96H27.7Q27.1 48.58 26.46 48.28Q25.81 47.98 25.21 47.5Q24.4 46.39 24.21 45.1Q24.01 43.82 23.93 42.45H24.1Q25.09 43.13 25.79 44.12Q26.5 45.1 27.27 45.79Q27.96 45.02 28.9 44.61Q29.85 44.2 30.45 43.43L30.15 42.75L29.16 42.62V42.45H28.86L28.09 40.86Q29.07 40.47 29.91 39.92Q30.75 39.36 31.65 38.76Q31.95 39.06 32.25 39.12Q32.55 39.19 32.85 39.36Q33.53 39.06 34.33 38.91Q35.12 38.76 36.02 38.76Q36.71 38.89 37.35 39.04Q37.99 39.19 38.59 39.44V39.66L39.79 40.04L39.88 40.64L39.58 41.24L39.19 41.33L39.06 41.54H38.68V42.23H38.46Q38.21 43.65 37.76 45.02Q37.31 46.39 36.62 47.68H36.41L35.5 49.26L35.03 49.48V49.69L34.13 49.78V49.56L33.53 49.26V49.09H33.32Q32.93 49.56 32.74 50.12Q32.55 50.68 32.55 51.28L32.63 51.75L32.55 53.42Q33.32 53.55 34.07 53.74Q34.82 53.94 35.42 54.32Q35.8 54.84 35.85 55.52Q35.89 56.21 35.89 56.89L35.8 57.2H36.02L36.19 56.51H36.32V56.89L36.02 57.5L35.72 57.8L35.42 58.01V58.18Q34.82 59.08 34.07 59.87Q33.32 60.67 32.85 61.57H33.23L36.11 61.35Q37.61 61.48 38.98 61.87Q40.35 62.25 41.55 62.94L41.64 63.37H41.85L41.94 63.76H42.24V63.63V64.44L41.85 65.04L40.05 65.21V65.13H39.66L39.28 65.34L38.08 65.21L37.01 65.43L36.88 65.73Q36.49 65.64 36.19 65.88Q35.89 66.11 35.5 66.11L35.42 66.03L34.22 66.24V66.41ZM29.46 57.8V57.71Q29.76 57.02 29.95 56.27Q30.15 55.52 30.15 54.71H29.97L28.69 55.31V55.61L29.37 57.88ZM30.15 56.89V56.72L30.36 55.74H30.15L29.97 56.89L30.06 57.02ZM17.28 54.15Q17.97 53.12 18.5 52.05Q19.04 50.98 19.04 49.69L19.85 49.56L22.34 50.25L22.43 50.68L22.34 50.85L22.04 51.15Q21.53 51.15 21.14 51.49Q20.76 51.84 20.33 52.14L18.87 53.64ZM34.13 48.49V48.19Q34.43 47.5 34.58 46.86Q34.73 46.22 34.73 45.4H34.52L34.13 45.62Q33.92 46 33.62 46.35Q33.32 46.69 33.45 47.2L33.62 48.49ZM35.03 43.65V43.05L35.2 40.34H34.82Q33.92 40.56 33.08 40.9Q32.25 41.24 31.43 41.76V41.93L30.36 42.53L30.27 42.83H30.66L31.05 42.75V42.36H31.43V42.15H31.73L32.25 42.36V42.83L32.93 43.13L33.15 43.43Z"/><path d="M30.52 101 27.88 98.14 27.77 97.47H27.88L27.92 96.99H27.99V96.8L28.48 96.84L28.59 96.61H28.66L28.88 96.95L29 96.69L29.55 96.47L29.78 95.8Q29.52 92.97 29.33 90.05Q29.14 87.14 28.14 84.57L27.84 84.42L27.66 83.83L27.73 83.49H27.32L26.43 84.05V84.24Q26.1 84.46 25.74 84.74Q25.39 85.02 24.98 85.02L24.91 84.61H24.72L24.46 84.35V84.01H24.24Q24.24 83.68 24.09 83.38Q23.94 83.08 23.83 82.75L24.28 82.79V82.6H24.5L24.76 82.68V82.45H24.68H24.76V82.53H24.94L25.43 81.93L25.91 81.75V81.56Q26.39 81.41 26.77 81.1Q27.14 80.78 27.73 80.78L28.4 80.97V81.3H28.66L29.48 80.89L29.66 80.56L30 80.52Q30.56 81.11 31.26 81.34Q31.97 81.56 32.64 81.82Q32.68 82.27 32.92 82.58Q33.16 82.9 33.16 83.34H32.82L31.93 83.05L31.71 83.53H31.56Q31.23 84.27 31.17 85.2Q31.11 86.13 30.89 86.95L31.04 88.59L30.97 88.92Q31.04 91.71 31.21 94.37Q31.37 97.02 31.63 99.62L31.49 100.03L31.23 100.11L30.93 100.7L30.63 100.67ZM22.86 98.21 22.68 97.88 22.53 97.84V97.58Q22.27 97.58 22.21 97.34Q22.16 97.1 21.97 96.99V96.91H21.9Q21.82 96.65 21.65 96.41Q21.49 96.17 21.6 95.83H21.45L21.34 95.16L21.45 94.94H21.26V94.76Q21.49 94.2 21.78 93.6Q22.08 93.01 22.08 92.34L22.19 88.55Q22.19 87.73 21.77 87.02Q21.34 86.32 20.86 85.61H20.97Q21.52 85.98 22.14 86.28Q22.75 86.58 23.31 86.99Q24.16 86.47 25.15 86.19Q26.13 85.91 27.21 85.95L27.81 86.13L27.77 86.35L27.51 86.8L27.84 86.88V86.95H27.77V87.1L27.92 87.43L27.81 87.62H27.66L27.62 87.77Q26.95 88.1 26.13 88.1Q25.32 88.1 24.42 88.1L23.46 87.99V88.18L23.68 88.92L23.57 89.74L23.64 90.07H23.9L25.84 89.89L27.17 90.26L27.4 91.11L26.73 91.63L24.65 91.86L23.79 91.41V91.3H23.61L23.05 96.39L23.2 97.88ZM15.02 86.88V86.76L15.09 86.54H14.95L14.61 86.69H14.69L15.99 85.83Q17.18 84.46 18.2 83.12Q19.22 81.78 19.93 80.3H19.78L16.99 80.82L16.51 80.74Q15.84 81.04 15.06 81.13Q14.28 81.23 13.53 81.41L11.71 79.29L11.97 79.22L12.01 78.77H12.19L12.9 79.11Q14.09 78.66 15.41 78.53Q16.73 78.4 17.92 77.95V78.1H18.07V78.36H18.33Q19.15 77.99 19.87 77.21Q20.6 76.43 21.04 75.61H21.38Q22.08 74.72 22.14 73.53Q22.19 72.34 22.31 71.19L22.19 70.33L22.45 70L23.01 70.04V70.22H23.2V70.37L24.5 70.82L24.57 71.08L24.83 71.15V71.34H25.02V71.49H25.24Q25.43 71.9 25.54 72.32Q25.65 72.75 25.72 73.2L25.39 73.42L24.8 74.98H24.57L24.46 75.39L24.2 75.43Q24.13 75.84 23.88 76.26Q23.64 76.69 23.57 77.1H23.98Q26.62 76.5 29.2 76.08Q31.78 75.65 34.42 75.5L34.53 75.24L34.98 75.06L35.05 74.83H35.2L36.36 75.43V75.61Q36.84 75.65 37.25 75.78Q37.66 75.91 37.99 76.13L38.29 77.25L37.88 77.29V77.62H37.95L37.81 77.73V77.81H37.54Q36.95 77.62 36.34 77.56Q35.72 77.51 35.05 77.4Q31.75 77.73 28.4 78.01Q25.06 78.29 22.19 79.89Q21.71 80.89 21.15 81.82Q20.6 82.75 19.93 83.6H19.74L19.33 84.27L18.74 84.35L18.48 84.83L17.73 85.61H17.55V85.76L16.95 85.91L16.88 86.06Q16.43 86.32 16.06 86.47Q15.69 86.62 15.28 86.88L15.09 86.76Z"/><path d="M40.98 134Q36.73 133.12 32.31 132.48Q27.9 131.83 24.52 128.46L24.48 128.17L24.19 128Q22.4 126.12 21.02 123.96Q19.65 121.79 17.65 120.29L17.02 120.38L16.69 120.12L16.44 119.75L15.31 122.38H15.15Q14.6 123.54 14 124.62Q13.4 125.71 12.81 126.83L12.19 127.46L11.44 128.75L11.1 129.08H10.9L10.65 129.46H10.48L10.35 129.75L9.81 129.92L8.56 130.92L7.6 131.12L7.1 130.83L7.02 130.29L8.15 128.75L8.48 128.38H8.65L9.81 126.92H9.94L10.98 125L11.27 124.83Q12.27 122.38 13.15 119.83Q14.02 117.29 14.6 114.62Q14.35 114.38 14.23 113.96Q14.1 113.54 14.02 113.17L14.1 112.92L14.02 112.54L14.6 112.08L15.65 109.21L15.4 107.75L15.85 107.67L15.94 107.08H16.06L16.27 106.21L17.02 106Q17.31 105.38 17.44 104.6Q17.56 103.83 17.56 103L18.69 103.62Q18.94 104.25 19.19 104.94Q19.44 105.62 19.44 106.46L21.02 106.92L21.1 107.17L21.44 107.46V107.83L21.19 108.62L20.81 108.83Q20.6 109.33 20.38 109.94Q20.15 110.54 20.23 111.29L20.4 111.79L20.23 111.92L20.06 112.75L19.9 112.38H19.56L18.69 113.38H18.48L18.4 113.92H18.27L17.98 115.29Q18.4 115.62 18.33 116.15Q18.27 116.67 18.48 117.08Q19.98 117.83 21.23 119.06Q22.48 120.29 23.6 121.62V121.79H23.77V122L24.1 122.21L26.02 124.54L26.85 125.33V125.54L27.35 125.62V125.83Q30.94 128.38 35.12 129.65Q39.31 130.92 42.98 133.25H42.77V133.42H42.52V133.71H42.69V133.79H42.52L41.56 133.71V134H41.4L41.1 133.88Z"/></g><rect x="8" y="143" width="34" height="34" rx="2" fill="#b0281f" filter="url(#sealRough)"/><path d="M32.47 174V173.93L31.55 173.16L30.95 172.91L30.85 172.59L30.53 172.42L30.08 172.03Q29.9 171.44 29.73 170.87Q29.55 170.31 29.51 169.71H29.34L29.09 169.89L28.88 170.24H28.71L28.6 170.49H28.43L28.18 170.94L27.76 171.12L27.34 171.82L26.98 171.89V172.07H26.91V172L28.28 170.07H28.43L28.67 169.47L28.92 169.4L29.09 168.7H29.27Q29.27 168.27 29.55 168.03Q29.83 167.78 29.83 167.36H30.01L30.15 166.66H30.32Q30.6 165.78 31.04 165.01Q31.48 164.23 31.66 163.39H31.24L30.88 163.74L30.29 163.85Q29.97 163.78 29.67 163.69Q29.37 163.6 29.06 163.25L28.88 162.48L31.27 156.54H31.1L28.32 158.54L28.14 158.68L27.76 159.24H27.58V159.42L26.56 160.23L26.46 160.47H26.32L26.21 160.72L25.79 160.93L25.65 161.35L24.1 162.97H23.82Q23.68 163.53 23.31 164.01Q22.94 164.48 22.59 164.9L22.35 164.97L22 165.57H21.82L21.08 166.73L20.84 166.8L20.49 167.32L20.24 167.4L20.13 167.64H19.99L19.92 167.99L19.43 168.52L19.26 168.98Q19.68 169.85 19.99 170.8Q20.31 171.75 20.24 172.81Q20.17 173.16 20.05 173.51Q19.92 173.86 19.5 173.86Q18.8 173.3 17.9 173.14Q17.01 172.98 15.99 173.05L15.5 173.16L14.55 173.02L14.27 172.21Q14.34 171.75 14.6 171.42Q14.86 171.08 15.18 170.7L18.06 168.2V167.96Q17.6 167.36 17.17 166.73Q16.73 166.1 16.62 165.32L16.97 164.73Q17.46 164.37 17.97 164.2Q18.48 164.02 19.19 164.09L20.56 164.34V164.06Q20.1 163.46 19.75 162.88Q19.4 162.3 19.47 161.53L19.89 160.02H19.61L18.27 160.69V160.37H18.1L17.82 159.56L20.27 157.73L20.45 157.38L21.26 156.47H21.08V156.54L20.13 156.72L19.71 156.54L19.64 156.12H19.47L19.29 154.75Q19.61 154.22 20.03 153.85Q20.45 153.48 20.98 153.13H21.12L21.26 151.69H21.08Q19.75 152.01 18.43 152.59Q17.11 153.17 15.78 153.62L15.32 152.78L15.18 152.68L15.15 152.36L15.46 152.25L15.57 151.9Q16.59 151.3 17.55 150.44Q18.52 149.58 19.43 148.78L20.2 147.93Q19.4 147.76 18.73 147.44Q18.06 147.12 17.53 146.6H17.78Q18.13 146.84 18.55 146.93Q18.97 147.02 19.4 146.98Q20.17 146.63 21.03 146.46Q21.89 146.28 22.73 146L22.8 146.11L22.98 146L24.53 146.42L24.7 146.84Q24 147.02 23.33 147.28Q22.66 147.55 22.1 148.07L21.93 148.39L21.33 148.88V149.13L22.21 150.36H22.38Q23.61 149.9 24.91 149.64Q26.21 149.37 27.58 149.09L31.24 149.02Q32.01 149.2 32.78 149.36Q33.55 149.51 34.22 150.01Q34.5 150.36 34.73 150.67Q34.96 150.99 34.85 151.45L34.61 151.97L34.36 152.08L33.34 152.92Q32.5 153.13 31.6 153.34Q30.71 153.55 29.8 153.59L27.72 153.38V153.27H27.83L28.43 153.34Q29.8 153.06 31.15 152.71Q32.5 152.36 33.48 151.3L33.59 150.88Q33.48 150.53 33.19 150.36Q32.89 150.18 32.61 150.01Q31.59 149.72 30.43 149.74Q29.27 149.76 28.07 149.76Q27.06 149.86 26.11 150.15Q25.16 150.43 24.17 150.67V150.74L22.73 151.2L22.59 152.57Q23.09 152.57 23.56 152.82Q24.03 153.06 24.46 153.31L24.63 153.73H24.56V153.9L24.67 154.61H24.49L24.42 154.85L24.14 154.92L21.72 157.87L22.98 158.47V158.72Q22.56 158.89 22.28 159.14Q22 159.39 21.75 159.74H21.57Q21.22 160.51 20.87 161.11Q20.52 161.7 20.35 162.44Q20.42 162.97 20.78 163.39Q21.15 163.81 21.4 164.23L21.75 164.2L24.21 161.11L24.49 161.04V160.86H24.67V160.69H24.84L25.54 159.81L25.79 159.7L25.86 159.46L26.14 159.31V159.17H26.32V159L26.53 158.72L27.02 158.47V158.3L27.79 157.87V157.7L28.92 157V156.82Q29.65 156.4 30.38 155.91Q31.1 155.42 31.94 155.35L32.96 155.56V155.73L32.89 155.98L33.24 156.08V156.33L32.68 157.59L32.5 157.63Q31.94 158.93 31.18 160.14Q30.43 161.35 30.18 162.83L30.43 162.79L30.85 162.62Q31.27 161.67 31.64 160.72Q32.01 159.77 32.78 158.96L33.34 158.72Q33.59 158.79 33.89 158.79Q34.19 158.79 34.4 159.07Q34.57 159.31 34.66 159.61Q34.75 159.91 34.64 160.3L34.57 160.61H34.4Q34.43 161.32 34.19 161.83Q33.94 162.34 33.77 162.93L34.99 164.09V164.27H35.17Q35.49 165.18 35.59 166.22Q35.7 167.25 35.73 168.34Q35.56 169.29 35.36 170.19Q35.17 171.08 34.82 171.96H34.68Q34.61 172.38 34.36 172.72Q34.12 173.05 33.84 173.37L33.59 173.47L33.52 173.72L32.92 173.96L32.57 173.93ZM33.52 172.81Q34.5 171.61 34.7 170.1Q34.89 168.59 34.75 167.01Q34.68 166.17 34.45 165.39Q34.22 164.62 33.7 163.95L33.38 163.85Q32.78 164.8 32.15 165.83Q31.52 166.87 30.95 167.82H30.78L30.71 168.06L30.36 168.38V168.55H30.11V168.87L29.51 169.57V169.82L30.22 171.44L31.55 172.24L31.73 172.52L33.41 172.88ZM19.29 172.28V172.21Q19.29 171.44 19.1 170.72Q18.9 169.99 18.66 169.29H18.48L16.97 170.52V170.7Q16.55 170.98 16.16 171.31Q15.78 171.65 15.71 172.17Q16.13 172.31 16.62 172.37Q17.11 172.42 17.6 172.38L18.94 172.28L19.08 172.38L19.12 172.28L19.22 172.38ZM18.52 167.61 19.47 166.8 19.54 166.38H19.89V166.2H20.06L20.38 165.43L18.76 164.2Q18.24 164.27 17.76 164.44Q17.29 164.62 16.87 165.08L16.69 165.5Q16.9 166.2 17.46 166.69Q18.03 167.18 18.45 167.68ZM32.15 162.44Q32.47 161.84 32.66 161.19Q32.85 160.54 32.96 159.81H32.78Q32.25 160.47 31.94 161.16Q31.62 161.84 31.45 162.55H32.04ZM22.1 155.66Q22.45 155.06 22.86 154.55Q23.26 154.05 23.37 153.34L22.59 153.27Q22.17 153.76 22.1 154.41Q22.03 155.06 21.93 155.66L22.03 155.73ZM20.77 150.92 21.36 150.74V150.57L20.8 149.55H20.56L17.53 151.8V151.97H17.85Z" fill="#f6ead6"/></symbol>
+</svg>
+<section id="out" class="scn" hidden aria-label="默燈館 館外">
+ <div class="sc-pic" id="out-pic"><img class="sc-img" alt="" decoding="async" draggable="false"><i class="sc-roof" id="out-roof"><i></i><i></i></i><i class="sc-flame" id="out-flame"></i><div class="sc-sign" id="out-sign"><span class="gilt">默燈館</span></div><i class="sc-glow" id="out-glow"></i><button class="sc-door" id="out-door" aria-label="推門進去"></button></div>
+ <i class="sc-fog a"></i><i class="sc-fog b"></i><i class="sc-shade"></i>
+ <div class="sc-sb"><button class="sndb" id="out-snd" aria-label="聲音" aria-expanded="false" aria-controls="sndp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.8l4.9-4v13.6l-4.9-4H3.5z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path class="w" d="M15.6 9.3a3.9 3.9 0 0 1 0 5.4M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button></div>
+ <div class="sc-foot"><button class="sc-go" id="out-go">推門進去</button></div>
+</section>
+<section id="hall" class="scn" hidden aria-label="默燈館 館內">
+ <div class="sc-pic" id="hall-pic"><img class="sc-img" alt="" decoding="async" draggable="false"><i class="sc-dim"></i><i class="sc-warm" id="hall-warm"></i><div id="doors"></div><i class="sc-flame" id="hall-flame"></i></div>
+ <button class="sc-turn r" id="turn-r" aria-label="轉過去，看另一面牆" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sc-turn l" id="turn-l" aria-label="轉回來" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <i class="sc-shade"></i>
+ <header class="sc-bar"><button class="sc-back" id="hall-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>館外</button><div class="sc-tt"><h1 class="gilt">默燈館</h1><span class="sc-fl" id="hall-floor">一樓・江默</span></div><button class="sndb" id="hall-snd" aria-label="聲音" aria-expanded="false" aria-controls="sndp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.8l4.9-4v13.6l-4.9-4H3.5z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path class="w" d="M15.6 9.3a3.9 3.9 0 0 1 0 5.4M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button></header>
+ <p class="sc-tip" id="hall-tip" role="status" aria-live="polite"></p>
+</section>
+<section id="prolog" hidden aria-label="前言"><div class="pl-in"><div class="pl-lines" id="pl-lines" aria-hidden="true"></div><p class="sr-only" id="pl-text"></p><div class="pl-chs"><a class="pl-ch" id="pl-ear" href="https://www.youtube.com/@inthemistsomeone" target="_blank" rel="noopener" aria-label="用聽的：到 YouTube 聽故事"><span class="g" id="pl-ear-g" aria-hidden="true"></span><small aria-hidden="true">到 YouTube 聽</small></a><button type="button" class="pl-ch" id="pl-eye" aria-label="用看的：進館讀小說"><span class="g" id="pl-eye-g" aria-hidden="true"></span><small aria-hidden="true">進館慢慢讀</small></button></div></div></section>
+<div id="veil" aria-hidden="true"></div>
+<section id="shut" hidden role="dialog" aria-modal="true" aria-labelledby="sh-h">
+ <div class="sh-box">
+  <h2 class="gilt" id="sh-h">《霧眠》</h2>
+  <i class="sh-line"></i>
+  <p class="sh-date">2027 年 2 月 16 日開門</p>
+  <p class="sh-text"><span>全十八集在 YouTube 播完那天，</span><span>這扇門就會打開，</span><span>到時候進來慢慢讀。</span></p>
+  <div class="sh-btns"><a class="pri" href="https://www.youtube.com/@inthemistsomeone" target="_blank" rel="noopener">先到 YouTube 聽</a><button type="button" id="sh-ok">好</button></div>
+ </div>
+</section>
+<div id="sndp" hidden role="group" aria-labelledby="sndp-h">
+ <h3 id="sndp-h">聲音</h3>
+ <div class="srow2">
+  <label class="shd"><span class="nm"><b>背景聲</b><small>館外和館內放的大提琴</small></span><span class="tg"><input type="checkbox" id="snd-amb" role="switch"><i></i></span></label>
+  <div class="vl"><span>小</span><input type="range" id="snd-amb-v" min="0" max="100" step="1" aria-label="背景聲的大小聲"><span>大</span></div>
+ </div>
+ <p class="note cr" id="snd-cr"></p>
+</div>
+<script src="app.js?v=faa212f0"></script>
+</body>
+</html>
